@@ -345,6 +345,7 @@ decaltype은 값으로부터 타입을 추출해 낼 수 있는 키워드라고 
 C++11(VS2013)부터 auto 타입 반환이 가능해지고 trailing return type(후행 반환 형식)으로 decltype을 사용함으로써,   
 템플릿 함수의 auto 반환이 상당히 유연해지고 자유로워졌다.  
 
+```
 // auto 반환함수와 후행 반환 형식으로 int 사용  
 auto add_function(int a, int b) -> int  
 {  
@@ -366,6 +367,7 @@ auto MakeAndProcessObject(const TBuilder& builder) -> decltype(builder.makeObjec
     // process...  
     return val;  
 }  
+```
 
 C++11에서 auto 반환 함수는 반드시 후행 반환 형식을 지정해 주어야 하며,  
 특히 템플릿 함수들의 경우 타입을 템플릿 인자들로부터 추론해야 하므로 decltype을 활용하지 않으면,  
@@ -380,7 +382,7 @@ error: 'add_template' function uses 'auto' type specifier without trailing retur
 C++14(VS2015)부터는 auto 반환시 후행 반환 형식을 지정해 주지 않아도 컴파일 에러없이 반환 타입을 추론해 준다.  
 즉, C++11에서 그랬듯 일일히 후행 반환 형식을 써주지 않아도 되는 것이다.  
 
-
+```
 template <typename T, typename U>    
 auto add_template(T&& x, U&& y) // -> decltype(std::forward<T>(x) + std::forward<U>(y))  
 {  
@@ -405,13 +407,13 @@ struct Builder
     static std::string makeObject() { return std::string("hello"); }  
 };  
  
-int main()  
-{  
-    add_template(1, 2);  
-    add_function(1, 2);  
+int main()
+{
+    add_template(1, 2);
+    add_function(1, 2);
    
-    // a is std::string type  
-    Builder builder;  
-    auto a = MakeAndProcessObject(builder);  
-}  
-
+    // a is std::string type
+    Builder builder;
+    auto a = MakeAndProcessObject(builder);
+}
+```
