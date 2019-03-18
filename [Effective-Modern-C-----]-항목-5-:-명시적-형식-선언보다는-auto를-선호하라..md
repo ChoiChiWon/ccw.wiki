@@ -216,7 +216,7 @@ void Test()
      }
 
      // auto 사용
-     for(cosnt auto& p : m)
+     for(const auto& p : m)
      {
          std::cout << p.second << std::endl;
      }
