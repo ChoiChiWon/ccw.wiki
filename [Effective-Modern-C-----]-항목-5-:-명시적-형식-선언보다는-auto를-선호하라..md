@@ -155,7 +155,263 @@ void Test()
 }
 ```
 
+## 4. 형식 단축(type shortcut)
+
+p.42
+
+### # 본문 내용
+auto의 장점이 변수 초기화 누락을 방지하고 장황한 변수 선언을 피하는 것,
+그리고 클로저를 직접 담는 것에서 그치는 것은 아니다. 또 다른 한 장점은,
+내가 "형식 단축(type shortcut)"이라고 부르는 것과 관련된 문제를 피할 수 있다는 것이다.
+
+```
+# 예
+
+void Test()
+{
+     std::vector<int> v;
+	
+     // warning C4267: '초기화 중': 'size_t'에서 'unsigned int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+     unsigned sz = v.size();
+	
+     // std::vector<int>::size_type;
+     // using size_type = typename _Mybase::size_type;
+}
+```
+
+### # 본문 내용
+v.size()의 공식적인 반환 형식은 std::vector<int>::size_type이다.
+std::vector<int>::size_type 형식은 부호 없는 정수 형식이다.
+예를 들어 32비트 windows에서 unsigned와 std::vector<int>::size_type은 같은 크기이지만,
+64비트 windows에서는 unsigned가 32비트인 반면 std::vector<int>::size_type은 64비트이다.
+
+
+## 5. 명시적 선언과 그 실제 활용에서의 형태가 다른 경우
+
+p.43 ~ p.44
+
+
+### # 본문 내용
+std::unordered_map의 키 부분이 const라는 점을 기억한다면 이 코드의 문제점을 찾아 낼 수 있을 것이다.
+키 부분이 const이므로, 해시 테이블(std::unordered_map이 바로 해시 테이블이다)에 담긴
+std::pair의 형식은 std::pair<std::string, int>가 아니라 std::pair<const std::string, int>이다.
+그런데 이는 루프 위의 변수 p에 대해 선언된 형식과는 다르다. 그래서 컴파일러는 
+std::pair<const std::string, int> 객체들 (즉, 해시 테이블에 담긴 객체들)을 어떻게든
+std::pair<const std::string, int> 객체들(p의 선언된 형식에 해당하는)로 변환하려 든다.
+루프의 각 반복에서, 컴파일러는 p를 묶고자 하는 형식의 임시 객체츨 생성하고, m의 각 객체를 복사하고,
+참조 p를 그 임시 객체에 묶음으로써 그러한 변환을 실제로 수행한다.
+그 임시 객체는 루프 반복의 끝에서 파괴된다. 
+
+```
+# 예
+void Test()
+{
+     std::unordered_map<std::string, int> m;
+
+     // std::unordered_map의 키는 const이나 그냥 std::string로 선언
+     // 임시 객체를 생성하고 복사하고 루프의 마지막에 임시 객체 파괴하는 일들이 일어남
+     for(const std::pair<std::string, int>& p : m)
+     {
+         std::cout << p.second << std::endl;
+     }
+
+     // auto 사용
+     for(cosnt auto& p : m)
+     {
+         std::cout << p.second << std::endl;
+     }
+}
+```
+
+### # 본문내용
+
+p의 주소를 취하면 실제로 m 안의 한 요소를 가리키는 포인터를 얻게 된다는 점이다.
+auto를 사용하지 않는 코드에서는 임시 객체를 가리키는 포인터를 얻게 될 뿐이다.
+그 포인터가 가리키는 것은 루프의 각 반복의 끝에서 파괴되어 버린다.
+
+std::vector<int>::size_type을 사용해야 하는 지점에서 unsigned를 사용하는 예와
+std::pair<const std::string, int>라고 지정해야 하는 지점에서 std::pair<std::string, int>를
+지정하는 예는 형식을 명시적으로 지정하면 원하지도, 기대하지도 않은 암묵적 변환이 일어날 수 있음을 잘 보여준다.
+대상 변수의 형식을 auto로 지정하면 선언할 변수의 형식과 그 변수의 초기화에 쓰이는
+표현식의 형식 불일치 문제를 걱정할 필요가 없다.
+
 
 # 기억해 둘 사항들
 
+1. auto 변수는 반드시 초기화해야 하며, 이식성 또는 효율성 문제를 유발할 수 있는 형식 불일치가
+발생하는 경우가 거의 없으며, 대체로 변수의 형식을 명시적으로 지정할 때보다 타자량도 더 적다.
+
+2. auto로 형식을 지정한 변수는 항목 2와 항목 6에서 설명한 문제점들을 겪을 수 있다.
+
+
 # 추가 내용
+
+## 1. auto 타입 추론 및 c++17에서의 list initialization 초기화 변화
+
+http://sweeper.egloos.com/3201343
+
+-. 항목7과 연관된 내용
+
+### 1-1. C++11에서의 auto 타입 추론
+
+C++에서는 다음과 같은 방법들로 변수를 초기화할 수 있다.
+default 초기화 : int i;
+value 초기화 : std::string str{"abc"};
+direct 초기화 : std::string str("abc");
+copy 초시화 : std::string str = "abc";
+list 초기화 : std::string str { 'a', 'b', 'c' };
+aggregate 초기화 : T object = { arg1, arg2 }; char[4] = { 'a', 'b', 'c' };
+reference 초기화 : char& c = s[0];
+
+C++11에서 braced-init-list라 불리우는 일반화된 문법을 통한 초기화 방법이 소개되었고, 
+braced-init-list를 통한 초기화를 list initialization이라 부른다.
+List initialization은 크게 두 가지 형태로 제공될 수 있다.
+direct list initialization : T object { arg1, arg2 };
+copy list initialization : T object = { arg1, arg2 };
+
+
+C++11까지는 위 두 가지 방법이 동일한 형태로 타입 추론되었으며, 아래 예제 코드는 아무런 문제가 없었다.
+
+// direct list initialization => class std::initializer_list<int>
+auto a { 1234, 5678 };
+
+// copy list initialization => class std::initializer_list<int>
+auto b = { 1234, 5678 };
+
+
+### 1-2. C++17에서의 변화
+
+C++17에서는 위의 규칙이 다음과 같이 변경되었다.
+direct list initialization의 auto 타입 추론은 요소가 하나일 때만 T로 추론되고, 나머지는 모두 ill-formed
+copy list initialization의 auto 타입 추론은 요소들이 모두 같은 타입일 때 class std::initialier_list<T>로 추론되고, 
+요소들의 타입이 서로 다를 경우 ill-formed
+
+즉, 위 C++11의 예제를 C++17 환경에서 컴파일하면 아래와 같은 결과가 나온다.
+
+// copy list initialization => int
+auto a { 1234 };
+ 
+// error C3518: 'b': direct-list-initialization 컨텍스트에서 'auto'에 대한 형식은 하나의 이니셜라이저 식에서만 추론할 수 있습니다.
+auto b { 1234, 5678  };
+ 
+// copy list initialization => class std::initializer_list<int>
+auto c = { 1234, 5678 };
+
+a 변수의 경우 direct list initialization에 적법하기에, int로 제대로 타입 추론이 되었지만, 
+b의 경우 요소 수가 하나보다 많기에 ill-formed 처리되어, 위와 같은 컴파일 에러가 발생하는 것이다.
+
+```
+# 예
+static void Test()
+{
+     // direct list initialization => int
+     auto a { 1234 };
+	
+     // copy list initialization => int
+     auto b = { 1234 };
+	
+     // 컴파일 에러
+     // error C3518: 'a': direct-list-initialization 컨텍스트에서 'auto'에 대한 형식은 하나의 이니셜라이저 식에서만 추론할 수 있습니다.
+     // c++11 버전에서는 컴파일 성공
+     // c++17 버전에서는 컴파일 에러
+     auto c { 1234, 5678 };
+
+     // copy list initialization => class std::initializer_list<int>
+     auto d = { 1234, 5678 };
+	
+     // 컴파일 에러
+     // error C3535: 'auto'의 형식을 'initializer list'에서 추론할 수 없습니다.
+     // error C2398: 요소 '2': 'double'에서 'int'(으)로의 변환에는 축소 변환이 필요합니다.
+     auto e = { 1234, 5.678f };
+}
+```
+
+
+## 2. decltype과 auto 반환
+
+-. 항목3과 연관된 내용
+
+http://sweeper.egloos.com/3148281
+
+
+decltype은 declared type(선언된 형식)의 줄임말로써, 주어진 이름이나 표현식의 구체적인 타입을 알려주는 키워드이다.
+TR1부터 도입된 decltype은 주로 주어진 템플릿 인자에 기반한 generic programming의 어려움을 해소하기 위해 도입되었다.
+auto가 값에 상응하는 타입을 추론시켜주는 키워드라면,
+decaltype은 값으로부터 타입을 추출해 낼 수 있는 키워드라고 생각하면 된다.
+
+
+### 2-1. decltype과 auto 반환 in C++11
+
+C++11(VS2013)부터 auto 타입 반환이 가능해지고 trailing return type(후행 반환 형식)으로 decltype을 사용함으로써, 
+템플릿 함수의 auto 반환이 상당히 유연해지고 자유로워졌다.
+
+// auto 반환함수와 후행 반환 형식으로 int 사용
+auto add_function(int a, int b) -> int
+{
+     return a + b;
+}
+ 
+// auto 반환과 후행 반환 형식으로 decltype()을 사용
+template <typename T, typename U>
+auto add_template(T&& x, U&& y) -> decltype(std::forward<T>(x) + std::forward<U>(y))
+{
+     return std::forward<T>(x) + std::forward<U>(y);
+}
+ 
+// BUILDER의 makeObject() 반환 형식으로부터 자유로워짐
+template <typename TBuilder>
+auto MakeAndProcessObject(const TBuilder& builder) -> decltype(builder.makeObject())
+{
+    auto val = builder.makeObject();
+    // process...
+    return val;
+}
+
+C++11에서 auto 반환 함수는 반드시 후행 반환 형식을 지정해 주어야 하며,
+특히 템플릿 함수들의 경우 타입을 템플릿 인자들로부터 추론해야 하므로 decltype을 활용하지 않으면,
+컴파일 단계에서 auto 반환 형식을 재대로 추론하지 못해 컴파일 에러가 발생하게 된다.
+
+error: 'add_template' function uses 'auto' type specifier without trailing return type
+ auto add_template(T x, U y)// -> decltype(x + y)
+
+
+### 2-2. auto 반환 in C++14
+
+C++14(VS2015)부터는 auto 반환시 후행 반환 형식을 지정해 주지 않아도 컴파일 에러없이 반환 타입을 추론해 준다.
+즉, C++11에서 그랬듯 일일히 후행 반환 형식을 써주지 않아도 되는 것이다.
+
+
+template <typename T, typename U>  
+auto add_template(T&& x, U&& y) // -> decltype(std::forward<T>(x) + std::forward<U>(y))
+{
+    return std::forward<T>(x) + std::forward<U>(y);    
+}
+ 
+auto add_function(int a, int b) // -> decltype(a+b)
+{
+    return a + b;
+}
+ 
+template <typename TBuilder>
+auto MakeAndProcessObject(const TBuilder& builder)  // -> decltype(builder.makeObject())
+{
+    auto val = builder.makeObject();
+    // process...
+    return val;
+}
+ 
+struct Builder
+{
+    static std::string makeObject() { return std::string("hello"); }
+};
+ 
+int main()
+{
+    add_template(1, 2);
+    add_function(1, 2);
+   
+    // a is std::string type
+    Builder builder;
+    auto a = MakeAndProcessObject(builder);
+}
+
