@@ -288,7 +288,7 @@ copy list initialization의 auto 타입 추론은 요소들이 모두 같은 타
 
 즉, 위 C++11의 예제를 C++17 환경에서 컴파일하면 아래와 같은 결과가 나온다.  
 
-// copy list initialization => int  
+// direct list initialization => int  
 auto a { 1234 };  
  
 // error C3518: 'b': direct-list-initialization 컨텍스트에서 'auto'에 대한 형식은 하나의 이니셜라이저 식에서만 추론할 수 있습니다.  
