@@ -14,13 +14,13 @@ p.40
 # 예 1
 void Test()
 {
-	// 컴파일 에러
-	// auto로 선언하면 반드시 초기화가 되어야 한다.
-	// error C3531: 'a' 형식에 'auto'이(가( 포함된 기호에는 이니셜라이저가 있어야 합니다.
-	auto a;
+   // 컴파일 에러
+   // auto로 선언하면 반드시 초기화가 되어야 한다.
+   // error C3531: 'a' 형식에 'auto'이(가( 포함된 기호에는 이니셜라이저가 있어야 합니다.
+   auto a;
 	
-	// ok
-	auto b = 0;
+   // ok
+   auto b = 0;
 }
 ```
 
@@ -30,22 +30,22 @@ Class	TestAuto
 {
 public:
 
-	// ok
-	// 리턴값이 명시적 값이 있기 때문에
-	auto func() {}
-	auto func1() { return 1; }
-	auto func2() { return nullptr; }
+   // ok
+   // 리턴값이 명시적 값이 있기 때문에
+   auto func() {}
+   auto func1() { return 1; }
+   auto func2() { return nullptr; }
 	
-	// 컴파일 에러
-	// error C3533: 매개 변수에 'auto'이(가) 포함된 형식을 포함할 수 없습니다.
-	//void func3(auto a) {}
+   // 컴파일 에러
+   // error C3533: 매개 변수에 'auto'이(가) 포함된 형식을 포함할 수 없습니다.
+   //void func3(auto a) {}
 	
 private:
 
-	// 컴파일 에러
-	// error C2853: 'inx': 비정적 데이터 멤버는 'auto'가 포함된 형식을 포함할 수 없습니다.
-	//auto inx;
-	//auto inx2 = 0;
+     // 컴파일 에러
+     // error C2853: 'inx': 비정적 데이터 멤버는 'auto'가 포함된 형식을 포함할 수 없습니다.
+     //auto inx;
+     //auto inx2 = 0;
 }
 ```
 
@@ -63,21 +63,21 @@ p.41
 
 void Test()
 {
-	// 타입을 auto로 변경하여 간결하게 선언
-	auto derefUPLess = [] (const std::unique_ptr<Widget>& p1,
-		const std::unique_ptr<Widget>& p2)
-	{
-		return *p1 < *p2;
-	}
+     // 타입을 auto로 변경하여 간결하게 선언
+     auto derefUPLess = [] (const std::unique_ptr<Widget>& p1,
+                         const std::unique_ptr<Widget>& p2)
+     {
+          return *p1 < *p2;
+     }
 
-	// c++14부터 람다 인자 auto를 사용해 간결히 표현
-	auto derefUPLess = [] (const auto& p1, const auto& p2)
-	{
-		return *p1 < *p2;
-	}
+     // c++14부터 람다 인자 auto를 사용해 간결히 표현
+     auto derefUPLess = [] (const auto& p1, const auto& p2)
+     {
+         return *p1 < *p2;
+     }
 	
-	int a, b;
-	auto c = derefUPLess(&a, &b);
+     int a, b;
+     auto c = derefUPLess(&a, &b);
 }
 
 
@@ -85,20 +85,20 @@ void Test()
 template <typename It>
 void dwim(It b, It e)
 {
-	for(; b != e; ++b)
-	{
-		typename std::iterator_traits<It>::value_type currValue = *b;
-	}
+     for(; b != e; ++b)
+     {
+         typename std::iterator_traits<It>::value_type currValue = *b;
+     }
 }
 
 template <typename It>
 void dwim(It b, It e)
 {
-	for(; b != e; ++b)
-	{
-		// auto 사용 
-		auto currValue = *b;
-	}
+     for(; b != e; ++b)
+     {
+         // auto 사용 
+         auto currValue = *b;
+     }
 }
 ```
 
