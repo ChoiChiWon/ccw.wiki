@@ -190,3 +190,64 @@ void Test()
 
 
 # 추가 내용
+
+## Uniform initialization
+	
+- C++11에 들어오면서 도입된 initializer_list의 도움으로 모든 오브젝트 타입에 대해 동일한 방식으로 리스트형 초기화(list initialization)를 할 수 있게 되었다.
+
+```
+std::string s1("test");   // direct initialization 
+std::string s2 = "test";  // copy initialization
+
+
+T object {other};   // direct list initialization 
+T object = {other}; // copy list initialization
+
+
+- Standard containers:
+std::vector<int> v { 1, 2, 3 };
+std::map<int, std::string> m { {1, "one"}, { 2, "two" }};
+
+- Dynamically allocated arrays:
+int* arr2 = new int[3]{ 1, 2, 3 };    
+
+- Arrays:
+int arr1[3] { 1, 2, 3 }; 
+		
+- Built-in types:
+int i { 42 };
+double d { 1.2 };    
+		
+		
+- User-defined types:
+class foo
+{
+   int a_;
+   double b_;
+public:
+   foo():a_(0), b_(0) {}
+   foo(int a, double b = 0.0):a_(a), b_(b) {}
+};
+
+   foo f1{}; 
+   foo f2{ 42, 1.2 }; 
+   foo f3{ 42 };
+   
+   
+- User-defined POD types:
+   struct bar { int a_; double b_;};
+   bar b{ 42, 1.2 };
+```		
+
+
+### 참고 사이트	
+
+[Uniform initialization ](http://sweeper.egloos.com/3058356)
+
+[균일 초기화 및 생성자 위임 ](https://docs.microsoft.com/ko-kr/cpp/cpp/uniform-initialization-and-delegating-constructors?view=vs-2017)
+
+[Uniform Initialization in C++ ](https://www.geeksforgeeks.org/uniform-initialization-in-c/)
+
+[Modern C++ Features – Uniform Initialization and initializer_list ](https://arne-mertz.de/2015/07/new-c-features-uniform-initialization-and-initializer_list/)
+
+[Understanding uniform initialization ](https://subscription.packtpub.com/book/application_development/9781786465184/1/ch01lvl1sec7/understanding-uniform-initialization)
