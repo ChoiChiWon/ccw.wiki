@@ -15,6 +15,81 @@ void Test()
 }
 ```
 
+## 2. 중괄호 초기화는 구문 해석(most vexing parse)에 자유롭다
+
+-. 인수 없이 Widget의 생성자를 호출하려 하면, 사실은 객체가 아니라 함수를 선언하게 된다.
+-. 그러나 매개 변수 목록을 중괄호로 감싸서 함수를 선언할 수는 없으므로, 중괄호를 이용해서 객체를 기본 생성할 때에는
+이런 문제를 겪지 않는다.
+
+```
+void Test()
+{
+   Widget w1(10);	// 인수 10으로 Widget의 생성자를 호출
+
+   Widget w2();	// 기본 생성자 호출이 아닌 Widget를 돌려주는 w2라는 이름의 함수를 선언
+
+   Widget w3{};	// 인수 없이 Widget의 생성자를 호출
+}
+```
+
+## 3. 중괄호 초기화와 std::initializer_list, 생성자 중복적재 해소 사이의 관계
+
+
+-. 중괄호 초기화시 std::initializer_list 생성자 호출로 해석될 여지가 조금이라도 있다면 컴파일러는 반드시 그 해석을 선택한다.
+-. auto로 선언된 변수에 대해서는 std::initializer_list 형식으로 연역되는 경우가 많다.
+-. 복사 생성이나 이동 생성이 일어났을 상황에서도 std::initializer_list 생성자가 끼어들어서 기회를 가로챈다.
+-. std::initializer_list 생성자가 가능한 최선의 부합인 경우에도 그 생성자를 호출할 수 없는 상황이 발생하기도 한다.
+
+```
+# 예 1 : std::initializer_list 생성사 사용시
+class Widget
+{
+public:
+   Widget(int, bool);	// a
+   Widget(int, double);	// b
+   Widget(std::initializer_list<long double>);		// c
+}
+
+void Test()
+{
+   // a 호출
+   Widget w1(10, true);
+	
+   // c 호출
+   // std::inializer_list 생성자 호출
+   // 10과 true가 long double로 변환
+   Widget w2{10, true};
+	
+   // b 호출
+   Widget w3(10, 5.0);
+	
+   // c 호출
+   // std::inializer_list 생성자 호출
+   // 10과 5.0이 long double로 변환
+   Widget w4{10, 5.0};
+}
+```
+
+```
+# 예 2 : 부합하는 생성자가 있더라도 std::initializer_list 생성자 선택
+class Widget
+{
+public:
+   Widget(int i, bool b);
+   Widget(int i, double d);
+   Widget(std::initializer_list<bool> il);
+}
+
+void Test()
+{
+   // 컴파일 오류
+   // std::initializer_list<bool> 생성자 호출
+   // 5.0을 축소 변환(narrowing conversion)으로 인식
+   Widget w{10, 5.0};
+}
+```
+
+
 # 기억해둘 사항들
 
 1. 중괄호 초기화는 가장 광범위하게 적용할 수 있는 초기화 구문이며, 좁히기 변환을 방지하며, c++의 가장
