@@ -46,14 +46,14 @@ void Test()
 
 
 
-## 2. nullptr 장점
+## 3. nullptr 장점
 
 - nullptr는 모든 형식의 포인터이다. ( nullptr의 실제 형식은 std::nullprt_t )
 - std::nullptr_t는 모든 생(raw) 포인터 형식으로 암묵적으로 변환되며, 이 덕분에 nullptr는 마치 모든 형식의 포인터처럼 행동한다.
 - 앞에서 나온 중복잭재 함수 f를 nullptr로 호출하면 void* 중복적재(즉, 포인터를 받는 버전)가 호출된다. (nullptr가 정수 형석으로 해석되지 않음)
 
 
-## 3. nullptr는 코드의 명확성도 높여준다.
+## 4. nullptr는 코드의 명확성도 높여준다.
 
 - auto 변수가 관여하는 상황에서 리턴값이 포인터형식인지 정수형식인지 명확히 말 할 수 없는 상황이 발생한다.
 - nullptr를 사용하면 포인터 형식임이 명백해진다.
@@ -81,7 +81,7 @@ void Test()
 
 
    
-## 3. 템플릿에서의 nullptr 사용
+## 5. 템플릿에서의 nullptr 사용
 
 p.65
 
@@ -151,7 +151,7 @@ void Test()
 ***
   
   
-- Defined in header 		<cstddef>
+- Defined in header  : cstddef 
 - typedef decltype(nullptr) nullptr_t;	(since C++11)
   
 - std::nullptr_t is the type of the null pointer literal, nullptr. It is a distinct type that is not itself a pointer type or a pointer to member type.
