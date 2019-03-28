@@ -10,7 +10,6 @@
     -- type       : 별칭을 만들 형식 식별자입니다.  
 
 ```
-@ 예
 typedef
 	std::unique_ptr<std::unordered_map<std::string, std::string>>
 	UPtrMapSS;
@@ -18,8 +17,6 @@ typedef
 using UPtrMapSS =
 	std::unique_ptr<std::unordered_map<std::string, std::string>>
 	
-
-@ 사용 예	
 void Test()
 {
    // FP는 int 하나와 const std::string& 하나를 받고 
@@ -41,8 +38,6 @@ void Test()
 
   
 ```
-@ 예
-
 // using 사용
 template<typename T>
 using MyAllocList = std::list<T, MyAlloc<T>>;
@@ -70,7 +65,7 @@ MyAllocList<Widget>::type lw;
 
   
 ```
-@ 예 : typename
+// typename
 
 template<typename T>
 class Widget
@@ -81,7 +76,7 @@ private:
 }
 
 
-@ 예 : MyAllocList를 별칭 템플릿(using)으로 정의하면 typename을 붙일 필요가 없다.
+// MyAllocList를 별칭 템플릿(using)으로 정의하면 typename을 붙일 필요가 없다.
 
 template<typename T>
 using MyAllocList = std::list<T, MyAlloc<T>>;
@@ -154,8 +149,6 @@ std::add_lvalue_reference<T>::type		// T를 T&로 변환
 
 
 ```
-@ 예
-
 std::remove_cost<T>::type	// c++11: const T -> T
 std::remove_const_t<T>		// 해당 c++14 버전
 
@@ -194,7 +187,6 @@ using add_lvalue_reference_t =
 - type-id가 짧을 경우엔 가독성이 비슷하다 할 수 있는데, 이게 길어지면 길어질수록 using 키워드의 가독성이 더 좋아진다.
 
 ```
-@ 예
 // C++ 11
 // 중간의 "="가 delimeter 역할을 해주어 가독성 증가
 using fmtfl = std::ios_base::fmtflags;
@@ -206,7 +198,7 @@ typedef std::unordered_map<int, std::string>> UserMap;
 ```
 
 ```
-@ 예 : template 가독성
+// template 가독성
 
 // 템플릿 별칭이 직접적으로 불가했기에, 템플릿 구조체안으로 별칭을 숨겨야했다.
 template <typename T>
