@@ -1,5 +1,3 @@
-
-
 # 내용
 
 
@@ -29,8 +27,6 @@
 
 
 ```
-@ 예
-
 // f의 세가지 중복 적재
 void f(int);
 void f(bool);
@@ -60,7 +56,6 @@ void Test()
 
 
 ```
-@ 예
 void Test()
 {
    auto result = findRecord(/*인수들*/);
@@ -105,7 +100,6 @@ std::nullptr_t는 암묵적으로 모든 포인터 형식으로 변환되기 때
 
 
 ```
-@ 예
 int 	f1(std::shared_ptr<Widget> spw);
 double 	f2(std::unique_ptr<Widget> upw);
 bool	f3(Widget* pw);
