@@ -101,3 +101,8 @@ cbegin 멤버 함수는 제공하지 않는 컨테이너에 대해서도 작동�
 - 그 버전은 주어진 배열의 첫 원소를 가리키는 포인터를 돌려준다.  
 - const 배열의 원소들은 const이므로, const 배열에 대해 비멤버 begin이 돌려주는 포인터는 const를 가리키는 포인터이다.  
 - const를 가리키는 포인터는 곧 배열의 const_iterator이다.  
+
+# 기억해 둘 사항들
+
+- iterator보다 const_iterator를 선호하라.
+- 최대한 일반적인 코드에서는 begin, end, rbegin 등의 비멤버 버전들을 해당 멤버 함수들보다 선호하라.
