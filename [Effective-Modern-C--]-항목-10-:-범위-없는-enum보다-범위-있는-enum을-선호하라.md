@@ -7,7 +7,7 @@
 
 
 ```
-@ 예 - unscoped enum
+// unscoped enum
 
 void Test()
 {
@@ -20,7 +20,8 @@ void Test()
 ```
 
 ```
-@ 예 - scoped enum
+// scoped enum
+
 void Test()
 {
    enum class Color { block, white, red };
@@ -47,7 +48,7 @@ void Test()
 
 
 ```
-@ 예 - unscoped enum
+// unscoped enum
 
 void Test()
 {
@@ -68,7 +69,7 @@ void Test()
 ```
 
 ```
-@ 예 - scoped enum
+// scoped enum
 
 void Test()
 {
@@ -122,12 +123,12 @@ enum class Status: std::uint32_t;
 - c++11의 std::tuple 안에 있는 필드들을 지칭할 때 유용하다.
 
 ```
-@ 예 - std::tuple에서 필드의 의미를 알기 힘들 때
+// std::tuple에서 필드의 의미를 알기 힘들 때
 
 using UserInfo =
    std::tuple<std::string,		// 사용자 이름
-	          std::string,		// 이메일 주소
-			  std::size_t>;		// 평판치
+              std::string,		// 이메일 주소
+              std::size_t>;		// 평판치
 
 			  
 UserInfo uInfo;
@@ -138,7 +139,7 @@ auto val = std::get<1>(uInfo);
 ```
 
 ```
-@ 예 - unscoped enum으로 필드 이름 연관
+// unscoped enum으로 필드 이름 연관
 
 // unscoped enum으로 필드 번호를 필드 이름에 연관시키면 그런 것들을 일일이 기억할 필요가 없다.
 enum UserInfoFields { uiName, uiEmail, uiReputation };
@@ -151,7 +152,7 @@ auto val = std::get<uiEmail>(uInfo);
 ```
 
 ```
-@ 예 - scoped enum
+// scoped enum
 
 enum class UserInfoFields { uiName, uiEmail, uiReputation };
 
@@ -177,8 +178,6 @@ std::get은 하나의 템플릿이며, 여기에 넘겨주는 것은 함수 인�
 다음은 이상의 사항들을 모두 고려해서 만든, 임의의 열거자 하나를 받아서 그 값을 컴파일 시점 상수로서 돌려주는 함수 템플릿 toUType이다.
 
 ```
-@ 예
-
 tempate<typename E>
 constexpr typename std::underlying_type<E>::type
 	toUType(E enumerator) noexcept
@@ -190,7 +189,7 @@ constexpr typename std::underlying_type<E>::type
 ```
 
 ```
-@ 예 - std::underlying_type_t 사용 c++14
+// std::underlying_type_t 사용 c++14
 
 // c++14에서는 typename std::underlying_type<E>::type을 
 // 깔끔한 std::underlying_type_t(항목 9 참고)로 대체해서 toUType을 더욱 단순화할 수 있다.
@@ -203,7 +202,7 @@ constexpr std::underlying_type_t<E>
 ```
 
 ```
-@ 예 - auto 적용 c++14
+// auto 적용 c++14
 
 template<typename E>
 constexpr auto
@@ -259,7 +258,6 @@ struct underlying_type;		// (since C++11)
 
 
 ```
-@ 예
 #include <iostream>
 #include <type_traits>
  
