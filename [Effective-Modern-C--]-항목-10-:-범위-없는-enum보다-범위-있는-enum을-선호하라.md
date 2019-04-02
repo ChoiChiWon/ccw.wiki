@@ -182,9 +182,7 @@ tempate<typename E>
 constexpr typename std::underlying_type<E>::type
 	toUType(E enumerator) noexcept
 {
-	return
-		static_cast<typename
-					std::underlying_type<E>::type>(enumerator);
+	return static_cast<typename std::underlying_type<E>::type>(enumerator);
 }
 ```
 
