@@ -165,7 +165,7 @@ auto val = std::get<static_cast<std::size_t>(UserInfoFields::uiEmail)>(uInfo);
 
 ## 5. scoped eunum template 사용 예
 
-p.77
+p.77  
 std::get은 하나의 템플릿이며, 여기에 넘겨주는 것은 함수 인수가 아니라 템플릿 인수다(괄호가 아니라 꺽쇠를 사용했음을 주목할 것).
 따라서 열거자를 std::size_t로 변환하는 함수는 그 결과를 컴파일 도중에 산출해야 한다. 항목 15에서 설명하겠지만,
 그러려면 그 함수는 반드시 constexpr 함수이어야 한다.
