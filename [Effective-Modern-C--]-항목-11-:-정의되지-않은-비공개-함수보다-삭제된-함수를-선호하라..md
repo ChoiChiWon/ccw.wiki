@@ -7,7 +7,7 @@
   (이를테면 멤버 함수나 클래스의 friend 함수)에서 호출한다고 해도 정의가 없어서 링크가 실패하게 한다.
 
 ```
-@ 예 - c++98에서의 함수 사용 금지 방법
+// c++98에서의 함수 사용 금지 방법
 
 template<class charT, class traits = char_traits<charT>>
 class basic_ios : public ios_base
@@ -32,7 +32,7 @@ private:
 
 
 ```
-@ 예 - c++11에서의 함수 사용 금지 방법
+// c++11에서의 함수 사용 금지 방법
 
 template<class charT, class traits = char_traits<charT>>
 class basic_ios : public ios_base
@@ -59,8 +59,6 @@ p.80
 - delete는 어떤 함수도 삭제할 수 있으나, private은 멤버 함수에만 적용할 수 있다.
 
 ```
-@ 예
-
 bool isLucky(int number);
 
 bool isLucky(char); = delete;	// char를 배제
