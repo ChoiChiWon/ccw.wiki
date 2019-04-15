@@ -13,7 +13,7 @@
   
 
 - 이동 생성자(move constructor) / 이동 배정 연산자(move assignment operator)  
-- 조건
+- 조건  
 -- 이동 연산들은 필요한 때에만 작성되며, 작성되는 경우에는 클래스의 비정적 자료 멤버들에 대해 "멤버별 이동"을 수행한다.  
 -- 이동 생성자는 주어진 매개변수 rhs의 비정적 자료 멤버 각각을 이용해서 클래스의 해당 자료 멤버들을 각각 이동 생성한다.  
 -- 이동 배정 연산자는 주어진 매개변수 rhs의 비정적 자료 멤버 각각을 클래스의 해당 자료 멤버들에 각각 이동 배정한다.  
@@ -58,7 +58,7 @@ p.119
 -- 멤버별 이동이 적절한 객체 이동 방식이 아니라면, 멤버별 복사가 적절한 객체 복사 방식이라고 기대할 이유는 없다.  
 
 
-- 3의 법칙(Rule of Three)
+- 3의 법칙(Rule of Three)  
 -- 만일 복사 생성자와 복사 배정 연산자, 소멸자 중 하나라도 선언했다면 나머지 둘도(즉, 셋 다) 선언해야 한다는 것이다.  
 -- 어떤 클래스의 복사 배정 연산의 의미를 프로그래머가 직접 지정해야 할 필요성은 거의 항상 그 클래스가 어떤 형태로든 자원 관리를 수행하기 때문에 생긴다.  
 -- 그런 클래스에서는 거의 항상, 한 복사 연산이 수행하는 자원 관리를 다른 복사 연산에서도 수행해야하며, 클래스의 소멸자 역시 그 자원의 관리에 참여한다(보통의 경우 자원을 해제).  
@@ -258,10 +258,10 @@ private:
 ***
 
 
-[C++ rules for special member functions](https://mariusbancila.ro/blog/2018/07/26/cpp-special-member-function-rules/)
-[Special member functions - wiki](https://en.wikipedia.org/wiki/Special_member_functions)
-[[Exceptional C++ Style] 19. 파생된 클래스들에 대한 규칙 강제](http://sweeper.egloos.com/2998800)
-[Special members - cplusplus](http://www.cplusplus.com/doc/tutorial/classes2/)
-[Non-static member functions](https://en.cppreference.com/w/cpp/language/member_functions#Special_member_functions)
-[Defaulted and Deleted Functions](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2210.html#%22default%22)
+[C++ rules for special member functions](https://mariusbancila.ro/blog/2018/07/26/cpp-special-member-function-rules/)  
+[Special member functions - wiki](https://en.wikipedia.org/wiki/Special_member_functions)  
+[[Exceptional C++ Style] 19. 파생된 클래스들에 대한 규칙 강제](http://sweeper.egloos.com/2998800)  
+[Special members - cplusplus](http://www.cplusplus.com/doc/tutorial/classes2/)  
+[Non-static member functions](https://en.cppreference.com/w/cpp/language/member_functions#Special_member_functions)  
+[Defaulted and Deleted Functions](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2210.html#%22default%22)  
 ***
