@@ -556,6 +556,31 @@ int main()
     Bad b2 = std::move_if_noexcept(b);
 }
 ```
+
+### throw 문제점
+- 모든 예외가 핸들링 되고 있다는 보증을 할 수가 없다.  
+-- c++의 exception specification은 compile time check이 아니라 run time check이다.  
+-- 가령 함수 내에서 외부 라이브러리를 가져다 사용하는데 알지 못하는 예외가 던져지면 해당 예외는 throw 리스트에 없기 때문에 std::unexpected() 호출로 프로그램이 종료된다.  
+- throw로 명시한 예외들을 구분하기 위해 컴파일시 컴파일러에 의해서 추가적인 코드가 들어가게되고 이는 최적화에 오베헤드가 생긴다.  
+- virtual 멤버함수로 오버라이딩시 예외를 따로 지정할 수 없다.  
+- 임의의 타입을 사용하는 템플릿에서는 어떤 타입에서 어떤 예외가 발생하는지 알수 없기 때문에 템플릿에서는 예외를 지정할 수가 없다.  
+```
+// 예외 한정 불가의 경우  
+struct<typename T>  
+{  
+    // T 타입을 생성시키는 함수  
+    // T 타입에 따라 생성자가 예외를 던질수도 아닐수도 있다.  
+    // 이 경우엔 throw()를 통해 문제를 해결할 수 없다.  
+    void CreateOtherClass() { T t{}; }  
+}; 
+
+// 조건부 noexcept
+template <typename T> 
+T copy(T const& src) noexcept(noexcept(T(src))){     // (1)
+  return src; 
+}
+```
+
 ***
 
 
