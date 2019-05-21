@@ -245,7 +245,7 @@ constexpr auto reflectedMid = reflection(mid);
 - C++17부터는 람다 함수에도 constexpr 키워드 사용이 가능하다.  
 - constexpr 변수 또는 함수의 반환값은 반드시 LiteralType이어야 하며, LiteralType은 컴파일 타임에 해당 레이아웃이 결정될 수 있는 타입을 의미한다.  
 
--  리터럴 타입들의 유형
+-  리터럴 타입들의 유형  
 -- void  
 -- 스칼라 값  
 -- 참조  
