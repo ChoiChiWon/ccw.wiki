@@ -1,6 +1,6 @@
 # Keyword
 
-## Value categories
+## 1. Value categories
 
 ### 종류
 - lvalue (left-hand side value)
@@ -12,17 +12,17 @@
 ### 왜 c++은 복잡한 value category를 가지게 되었는가
 
 
-## 복사 생략(Copy Elision)
+## 2. 복사 생략(Copy Elision)
 
-## Perfect Forwarding
+## 3. Perfect Forwarding
 
-## Move semantics vs Copy semantics
+## 4. Move semantics vs Copy semantics
 
-## Universal reference
+## 5. Universal reference
 
-## std::move / std::forward
+## 6. std::move / std::forward
 
-## r-value reference
+## 7. r-value reference
 
 
 # 참고 사이트
