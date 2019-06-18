@@ -252,7 +252,7 @@ MemoryBlock& operator=(MemoryBlock&& other)
 [Move assignment operator - wikipedia](https://en.wikipedia.org/wiki/Move_assignment_operator)  
 
 
-- To successfully overload the move assignment operator, the following conditions must be met: 
+- To successfully overload the move assignment operator, the following conditions must be met:  
 -- Check if the object calling the operator is not calling the operator on itself.  
 -- The current object's data is de-allocated.  
 -- The object that is being moved from must have its data marked as nullptr (or something to signify the move)  
