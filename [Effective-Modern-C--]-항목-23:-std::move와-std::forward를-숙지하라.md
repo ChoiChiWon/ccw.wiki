@@ -55,8 +55,7 @@ class Annotation
 {
 public:
    explicit Annotation(const std::string text)
-      : value(std::move(text))		// text를 value로 '이동'한다.
-   { ... }				// 이 코드는 보기와는 다르게 작동한다.
+   { ... }
    
 private:
    std::string value;
