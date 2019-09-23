@@ -11,8 +11,7 @@ template<typename T>
 typename remove_reference<T>::type&
 move(T&& param)
 {
-   using Returntype = 
-      typename remove_reference<T>::type&&;
+   using Returntype = typename remove_reference<T>::type&&;
 	  
    return static_cast<ReturnType>(param);
 }
@@ -47,7 +46,7 @@ public:
 }
 ```
 
-- 이 Annotationd의 생성자는 text의 값을 읽기만 하면 된다. 그 값을 수정할 필요하는 없다.
+- 이 Annotation의 생성자는 text의 값을 읽기만 하면 된다. 그 값을 수정할 필요하는 없다.
 - 가능한 한 항상 const를 사용한다는 유서 깊은 전통에 따라, text 매개변수가 const가 되도록 선언을 수정하자.
 
 ```
