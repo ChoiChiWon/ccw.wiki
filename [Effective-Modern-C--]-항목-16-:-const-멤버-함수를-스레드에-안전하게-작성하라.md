@@ -37,7 +37,7 @@ auto valsGivingZero = p.roots();
 
 - roots는 const 멤버 함수이다.  
 - 여러 스레드가 동기화 없이 읽기 연산을 수행하는 것은 안전한 일이지만 지금의 예에서는 안전하지 않다.  
-- roots 안에서 두 스레드 중 하나나 둘 다가 자료 멤버 rootsAreValid와 rootVals를 수중하려 들 수 있다.  
+- roots 안에서 두 스레드 중 하나나 둘 다가 자료 멤버 rootsAreValid와 rootVals를 수정하려 들 수 있다.  
 - 이 클라이언트 코드는 서로 다른 스레드들이 같은 메모리를 동기화 없이 읽고 쓰려 할 수 있으며, 그러한 상황은 자료 경쟁(data race)의 정의와 일치한다.  
 - 근본적인 문제는, roots가 const로 선언되어 있지만 스레드에 안전하지는 않다는 점이다.  
 
